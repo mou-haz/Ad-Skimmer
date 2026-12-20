@@ -99,7 +99,7 @@ This summary describes the behavior of the code in this repository and should be
 
 ## License
 
-There is currently no `LICENSE` file in this repository, so no open-source license has been granted. Copyright and reuse rights remain with the copyright holder; do not assume permission to redistribute, modify, or use this project. A license should be added here before the project is distributed under specific terms.
+This project is licensed under the [MIT License](LICENSE). You may use, copy, modify, distribute, sublicense, and sell copies of the software, provided the copyright and permission notice are included. The software is provided "as is," without warranty. See the [license file](LICENSE) for the full terms.
 
 ## AI assistance
 
