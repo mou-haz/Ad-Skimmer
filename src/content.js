@@ -20,7 +20,7 @@ function handleSkipButton(button) {
     try {
         if (api.runtime?.id) {
             api.runtime.sendMessage(message);
-            console.warn('Messsage sent:', message);
+            console.log('Messsage sent:', message);
         }
         else {
             console.warn('Messsage NOT sent:', message);
@@ -170,7 +170,6 @@ function checkPage() {
 
 
     const currentUrl = window.location.href;
-    const focusedElement = document.activeElement;
 
     if (currentUrl !== selectorUrl) {
         selectorUrl = currentUrl;
@@ -180,19 +179,13 @@ function checkPage() {
     if (!checkVideos()) {
         trySkipButtons(selectors.skipButtons.filter(rule => !rule.videoDependent));
     }
+    
+    // If the tab is hidden or the window is unfocused, blur the active element to prevent trapping keyboard shortcuts.
+    if (document.hidden) {
+        const activeElement = document.activeElement;
 
-    if (
-        focusedElement &&
-        focusedElement !== document.body &&
-        typeof focusedElement.focus === 'function'
-    ) {
-        
-        focusedElement.tabIndex = -1;
-
-        try {
-            focusedElement.focus({ preventScroll: true });
-        } catch {
-            focusedElement.focus();
+        if (activeElement instanceof HTMLElement) {
+            activeElement.blur();
         }
     }
 }
